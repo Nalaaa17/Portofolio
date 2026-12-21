@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+:root {
+  --void: #0B0614;
+  --surface: #160C28;
+  --surface-light: #21123B;
+  --pixel-border: #3B1E66;
+  --lavender: #B77BFF;
+  --cyan-arcade: #00F5D4;
+  --magenta-retro: #FF4D8D;
+  --lilac: #F3E8FF;
+  --bezel: #1E1038;
+  --bezel-border: #4C2885;
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-surface: var(--surface);
+  --color-surface-light: var(--surface-light);
+  --color-pixel-border: var(--pixel-border);
+  --color-lavender: var(--lavender);
+  --color-cyan-arcade: var(--cyan-arcade);
+  --color-magenta-retro: var(--magenta-retro);
+  --color-lilac: var(--lilac);
+  --color-bezel: var(--bezel);
+  --color-bezel-border: var(--bezel-border);
+
+  --font-pixel: var(--font-press-start), monospace;
+  --font-body: var(--font-pixelify), sans-serif;
+  --font-vt: var(--font-vt323), monospace;
+}
+
+/* Base Pixel Rendering */
+html {
+  background-color: var(--void);
+  color: var(--lilac);
+}
+
+body {
+  background-color: var(--void);
+  color: var(--lilac);
+  image-rendering: pixelated;
+}
+
+/* Custom Retro Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void);
+  border-left: 2px solid var(--pixel-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pixel-border);
+  border: 2px solid var(--void);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lavender);
+}
+
+/* Pixel Art Utilities */
+.pixelated {
+  image-rendering: pixelated;
+}
+
+.crisp-edges {
+  shape-rendering: crispEdges;
+}
+
+/* Stepped 8-Bit Pixel Borders (No Border-Radius) */
+.pixel-box {
+  background-color: var(--surface);
+  box-shadow:
+    0 -4px 0 0 var(--pixel-border),
+    0 4px 0 0 var(--pixel-border),
+    -4px 0 0 0 var(--pixel-border),
+    4px 0 0 0 var(--pixel-border),
+    0 8px 0 0 rgba(0, 0, 0, 0.65);
+}
+
+.pixel-box-lavender {
+  background-color: var(--surface);
+  box-shadow:
+    0 -4px 0 0 var(--lavender),
+    0 4px 0 0 var(--lavender),
+    -4px 0 0 0 var(--lavender),
+    4px 0 0 0 var(--lavender),
+    0 8px 0 0 rgba(0, 0, 0, 0.65);
+}
+
+.pixel-box-sm {
+  background-color: var(--surface);
+  box-shadow:
+    0 -2px 0 0 var(--pixel-border),
+    0 2px 0 0 var(--pixel-border),
+    -2px 0 0 0 var(--pixel-border),
+    2px 0 0 0 var(--pixel-border);
+}
+
+/* CRT Scanlines & Glare Overlay */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.22) 0px,
+    rgba(0, 0, 0, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+.crt-glare {
+  background: linear-gradient(
+    135deg,
+    rgba(243, 232, 255, 0.06) 0%,
+    transparent 45%,
+    rgba(11, 6, 20, 0.2) 100%
+  );
+  pointer-events: none;
+}
+
+/* Subtle Midnight Purple Pixel Grid */
+.bg-pixel-grid {
+  background-image:
+    linear-gradient(to right, rgba(59, 30, 102, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 30, 102, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Cartridge Top Grip Pattern */
+.cartridge-grip {
+  background: repeating-linear-gradient(
+    0deg,
+    var(--pixel-border) 0px,
+    var(--pixel-border) 3px,
+    transparent 3px,
+    transparent 6px
+  );
+}
+
+/* Arcade Pixel Buttons */
+.arcade-btn {
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+
+.arcade-btn-primary {
+  background-color: var(--cyan-arcade);
+  color: var(--void);
+  box-shadow:
+    0 -3px 0 0 var(--cyan-arcade),
+    0 3px 0 0 #043832,
+    -3px 0 0 0 var(--cyan-arcade),
+    3px 0 0 0 var(--cyan-arcade),
+    0 6px 0 0 #043832;
+}
+
+.arcade-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 -3px 0 0 var(--cyan-arcade),
+    0 3px 0 0 #043832,
+    -3px 0 0 0 var(--cyan-arcade),
+    3px 0 0 0 var(--cyan-arcade),
+    0 8px 0 0 #043832,
+    0 0 16px rgba(0, 245, 212, 0.45);
+}
+
+.arcade-btn-primary:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 -3px 0 0 var(--cyan-arcade),
+    0 3px 0 0 #043832,
+    -3px 0 0 0 var(--cyan-arcade),
+    3px 0 0 0 var(--cyan-arcade),
+    0 2px 0 0 #043832;
+}
+
+.arcade-btn-secondary {
+  background-color: #261445;
+  color: var(--lilac);
+  box-shadow:
+    0 -3px 0 0 var(--lavender),
+    0 3px 0 0 var(--lavender),
+    -3px 0 0 0 var(--lavender),
+    3px 0 0 0 var(--lavender),
+    0 6px 0 0 rgba(0, 0, 0, 0.65);
+}
+
+.arcade-btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 -3px 0 0 var(--lavender),
+    0 3px 0 0 var(--lavender),
+    -3px 0 0 0 var(--lavender),
+    3px 0 0 0 var(--lavender),
+    0 8px 0 0 rgba(0, 0, 0, 0.65),
+    0 0 16px rgba(183, 123, 255, 0.45);
+}
+
+.arcade-btn-secondary:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 -3px 0 0 var(--lavender),
+    0 3px 0 0 var(--lavender),
+    -3px 0 0 0 var(--lavender),
+    3px 0 0 0 var(--lavender),
+    0 2px 0 0 rgba(0, 0, 0, 0.65);
+}
+
+.arcade-btn-danger {
+  background-color: var(--magenta-retro);
+  color: #ffffff;
+  box-shadow:
+    0 -3px 0 0 var(--magenta-retro),
+    0 3px 0 0 #4D0A23,
+    -3px 0 0 0 var(--magenta-retro),
+    3px 0 0 0 var(--magenta-retro),
+    0 6px 0 0 #4D0A23;
+}
+
+.arcade-btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 -3px 0 0 var(--magenta-retro),
+    0 3px 0 0 #4D0A23,
+    -3px 0 0 0 var(--magenta-retro),
+    3px 0 0 0 var(--magenta-retro),
+    0 8px 0 0 #4D0A23,
+    0 0 16px rgba(255, 77, 141, 0.45);
+}
+
+.arcade-btn-danger:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 -3px 0 0 var(--magenta-retro),
+    0 3px 0 0 #4D0A23,
+    -3px 0 0 0 var(--magenta-retro),
+    3px 0 0 0 var(--magenta-retro),
+    0 2px 0 0 #4D0A23;
+}
+
+/* Retro Stepped Animations */
+@keyframes blink-cursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes toast-slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-blink-cursor {
+  animation: blink-cursor 0.8s infinite;
+}
+
+.animate-modal-pop {
+  animation: modal-pop-in 0.16s steps(4) forwards;
+}
+
+.animate-toast-up {
+  animation: toast-slide-up 0.16s steps(4) forwards;
+}
