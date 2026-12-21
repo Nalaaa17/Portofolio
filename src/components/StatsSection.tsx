@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Cpu } from "lucide-react";
 import {
   SiTypescript,
@@ -81,18 +81,42 @@ const EQUIPPED_GEAR: GearItem[] = [
 
 export function StatsSection({ onPlaySfx }: StatsSectionProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [timerResetKey, setTimerResetKey] = useState(0);
+  const listRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const scrollItemHorizontally = useCallback((index: number) => {
+    const container = listRef.current;
+    const item = itemRefs.current[index];
+    if (!container || !item) return;
+
+    const targetLeft =
+      item.offsetLeft - container.clientWidth / 2 + item.clientWidth / 2;
+    container.scrollTo({ left: targetLeft, behavior: "smooth" });
+  }, []);
+
+  // Auto-advance every 2500ms unless hovered/focused
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(() => {
+      setSelectedIndex((prev) => {
+        const next = (prev + 1) % EQUIPPED_GEAR.length;
+        scrollItemHorizontally(next);
+        return next;
+      });
+    }, 2500);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, timerResetKey, scrollItemHorizontally]);
 
   const selectGear = (nextIndex: number) => {
     const normalized =
       (nextIndex + EQUIPPED_GEAR.length) % EQUIPPED_GEAR.length;
     setSelectedIndex(normalized);
+    setTimerResetKey((k) => k + 1);
     onPlaySfx?.("dpad");
-    itemRefs.current[normalized]?.scrollIntoView({
-      behavior: "smooth",
-      inline: "center",
-      block: "nearest",
-    });
+    scrollItemHorizontally(normalized);
   };
 
   return (
@@ -179,7 +203,13 @@ export function StatsSection({ onPlaySfx }: StatsSectionProps) {
         </div>
 
         {/* Bottom Card: EQUIPPED GEAR (Retro Item Selector Carousel) */}
-        <div className="pixel-box w-full p-5 sm:p-6">
+        <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={() => setIsPaused(false)}
+          className="pixel-box w-full p-5 sm:p-6"
+        >
           <h3 className="mb-5 border-b-2 border-pixel-border pb-3 font-pixel text-[10px] sm:text-xs text-lavender">
             EQUIPPED GEAR
           </h3>
@@ -196,11 +226,12 @@ export function StatsSection({ onPlaySfx }: StatsSectionProps) {
               ◄
             </button>
 
-            {/* Horizontal Gear Slots */}
+            {/* Horizontal Gear Slots (Scrollbar Hidden) */}
             <div
+              ref={listRef}
               role="listbox"
               aria-label="Equipped gear items"
-              className="flex flex-1 items-center gap-3 overflow-x-auto py-2 px-1"
+              className="flex min-w-0 flex-1 items-center gap-3 overflow-x-auto py-2 px-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
             >
               {EQUIPPED_GEAR.map((gear, idx) => {
                 const isSelected = idx === selectedIndex;

@@ -21,9 +21,9 @@ const vt323 = VT323({
 });
 
 export const metadata: Metadata = {
-  title: "NALAA.DEV // Pixel Game Portfolio",
+  title: "Maulana Syahbana — Portofolio",
   description:
-    "Interactive 8-Bit / 16-Bit Midnight Purple Pixel Portfolio by Maulana Syahbana (Nalaa) — Full-Stack Web Quests & Flutter Mobile APKs.",
+    "Portofolio interaktif Maulana Syahbana — Full-Stack Web & Flutter Mobile Developer.",
 };
 
 export default function RootLayout({

@@ -1,162 +1,200 @@
 import { ProjectItem } from "@/types/project";
 
+const GITHUB_BASE = "https://github.com/Nalaaa17";
+
 export const PROJECTS: ProjectItem[] = [
+  // WEB QUESTS (5 items)
   {
-    id: "quest-ai-workspace",
-    title: "NEXUS AI STUDIO",
+    id: "web-drafter",
+    title: "Drafter",
     type: "web",
     tag: "WEB-ROM",
     year: "2026",
-    role: "Full-Stack Architect",
+    role: "Full-Stack Developer",
+    status: "On Progres",
     shortDesc:
-      "Platform kolaborasi dokumen & workflow AI real-time dengan streaming response dan prompt versioning.",
-    gear: ["Next.js", "TypeScript", "Supabase", "Tailwind", "Python"],
+      "Web overlay sistem pick & ban turnamen MOBA real-time yang terintegrasi dengan OBS Studio.",
+    previewImage: "/images/projects/drafter.png",
+    gear: ["Next.js", "TypeScript", "Tailwind CSS"],
     buffs: [
-      "Real-time collaborative editor via WebSockets",
-      "Streaming AI pipeline dengan token metering",
-      "Role-based access control & audit logs",
+      "Real-time pick & ban phase synchronization",
+      "OBS Studio browser source overlay ready",
+      "Responsive broadcast layout untuk turnamen MOBA",
     ],
-    liveUrl: "https://nexus-ai-demo.nalaa.dev",
-    repoUrl: "https://github.com/nalaa-dev/nexus-ai-studio",
+    repoUrl: `${GITHUB_BASE}/Drafter`,
   },
   {
-    id: "quest-commerce-engine",
-    title: "ARCADE STOREFRONT",
+    id: "web-notenala",
+    title: "NoteNala",
+    type: "web",
+    tag: "WEB-ROM",
+    year: "2026",
+    role: "Full-Stack Developer",
+    status: "Deactive",
+    shortDesc:
+      "Aplikasi task management & produktivitas dengan pengingat otomatis (email & Web Push) serta AI chatbot.",
+    previewImage: "/images/projects/notenala.png",
+    gear: ["Next.js", "TypeScript", "Supabase"],
+    buffs: [
+      "Automated email & Web Push reminders",
+      "Integrated AI chatbot assistant",
+      "Supabase auth & real-time task sync",
+    ],
+    liveUrl: "https://nala.my.id",
+    repoUrl: `${GITHUB_BASE}/notenala`,
+  },
+  {
+    id: "web-sisfocom",
+    title: "Sisfocom",
+    type: "web",
+    tag: "WEB-ROM",
+    year: "2026",
+    role: "Backend & Web Developer",
+    status: "Deactive",
+    shortDesc:
+      "Aplikasi web absensi Sisfocom 2.0 untuk pengelolaan kehadiran berbasis web.",
+    previewImage: "/images/projects/sisfocom.png",
+    gear: ["Laravel", "Blade", "PHP"],
+    buffs: [
+      "Sistem pencatatan & rekapitulasi absensi berbasis web",
+      "Server-rendered templates dengan Laravel Blade",
+      "Manajemen data kehadiran terstruktur",
+    ],
+    liveUrl: "https://sisfocup.site",
+    repoUrl: `${GITHUB_BASE}/sisfocom`,
+  },
+  {
+    id: "web-jagomun-2025",
+    title: "JAGOMUN 2025",
     type: "web",
     tag: "WEB-ROM",
     year: "2025",
-    role: "Lead Full-Stack Dev",
+    role: "Web Developer",
+    status: "archived",
     shortDesc:
-      "Headless e-commerce dashboard dengan manajemen inventori multi-gudang dan checkout Midtrans.",
-    gear: ["Laravel", "Next.js", "PostgreSQL", "Redis", "Docker"],
+      "Platform registrasi peserta dan dashboard admin untuk kompetisi JAGOMUN 2025 di Universitas Jember.",
+    previewImage: "/images/projects/jagomun.png",
+    gear: ["Laravel", "PHP", "MySQL"],
     buffs: [
-      "Sub-100ms product catalog caching dengan Redis",
-      "Automated invoice & webhook payment verification",
-      "Analytics dashboard dengan export laporan CSV/PDF",
+      "Portal registrasi delegasi kompetisi JAGOMUN 2025",
+      "Dashboard admin untuk verifikasi peserta",
+      "Penyimpanan data relasional dengan MySQL",
     ],
-    liveUrl: "https://arcade-store.nalaa.dev",
-    repoUrl: "https://github.com/nalaa-dev/arcade-storefront",
+    repoUrl: `${GITHUB_BASE}/jagomun`,
   },
+
+  // MOBILE APKS (3 items)
   {
-    id: "quest-devops-radar",
-    title: "PULSE TELEMETRY",
-    type: "web",
-    tag: "WEB-ROM",
-    year: "2025",
-    role: "Frontend & API Engineer",
-    shortDesc:
-      "Monitor uptime server dan log error real-time dengan alerting otomatis ke Discord & Telegram.",
-    gear: ["React", "TypeScript", "Node.js", "WebSockets", "Tailwind"],
-    buffs: [
-      "Live latency chart & incident timeline",
-      "Zero-config webhook alerts untuk tim DevOps",
-      "Dark-mode HUD layout responsif",
-    ],
-    liveUrl: "https://pulse.nalaa.dev",
-    repoUrl: "https://github.com/nalaa-dev/pulse-telemetry",
-  },
-  {
-    id: "apk-pocket-ledger",
-    title: "PIXEL LEDGER APK",
+    id: "apk-monetra",
+    title: "Monetra",
     type: "mobile",
     tag: "APK-PAK",
     year: "2026",
     role: "Mobile Flutter Developer",
+    status: "source-only",
     shortDesc:
-      "Aplikasi pencatat keuangan offline-first dengan smart receipt scanner dan sinkronisasi cloud.",
-    gear: ["Flutter", "Dart", "SQLite", "Firebase", "ML Kit"],
+      "Aplikasi pencatat keuangan pribadi offline-first untuk memantau pemasukan dan pengeluaran.",
+    gear: ["Flutter", "Dart", "Local Storage"],
     buffs: [
-      "100% Offline-First dengan background sync otomatis",
-      "OCR scan struk belanja instan di perangkat",
-      "Budget quest tracker & reminder harian",
+      "Arsitektur offline-first dengan penyimpanan lokal",
+      "Pelacakan arus kas pemasukan & pengeluaran harian",
+      "Antarmuka mobile ringan dan responsif",
     ],
-    repoUrl: "https://github.com/nalaa-dev/pixel-ledger-apk",
-    apkDownloadUrl: "https://github.com/nalaa-dev/pixel-ledger-apk/releases",
+    repoUrl: `${GITHUB_BASE}/Monetra`,
+    apkDownloadUrl:
+      "https://drive.google.com/drive/folders/1cBJhgetTyX8zPWllZO8lOZQJ3_Sgx77K?usp=sharing",
     screens: [
       {
-        title: "DASHBOARD WALLET",
+        title: "CASHFLOW OVERVIEW",
+        imageUrl: "/images/projects/monetra.png",
         description:
-          "Ringkasan saldo bulanan, cashflow mingguan, dan progress target tabungan.",
+          "Ringkasan saldo, total pemasukan, dan pengeluaran pribadi secara offline.",
       },
       {
-        title: "OCR RECEIPT SCAN",
+        title: "QUICK TRANSACTION",
         description:
-          "Pindai struk belanja otomatis menggunakan kamera untuk input transaksi cepat.",
+          "Catat transaksi harian dengan kategori yang tersimpan langsung di perangkat.",
       },
       {
-        title: "EXPENSE ANALYTICS",
+        title: "LOCAL HISTORY",
         description:
-          "Visualisasi kategori pengeluaran dengan filter periode dan ekspor laporan.",
+          "Riwayat pencatatan keuangan tersimpan aman di Local Storage tanpa koneksi internet.",
       },
     ],
   },
   {
-    id: "apk-habit-rpg",
-    title: "HABIT QUEST RPG",
+    id: "apk-fittrace",
+    title: "FitTrace",
     type: "mobile",
     tag: "APK-PAK",
-    year: "2025",
-    role: "Solo Mobile Creator",
+    year: "2026",
+    role: "Mobile Flutter Developer",
+    status: "source-only",
     shortDesc:
-      "Productivity tracker bergaya RPG 16-bit: selesaikan tugas harian untuk naik level dan buka gear.",
-    gear: ["Flutter", "Dart", "Riverpod", "Hive", "Lottie"],
+      "Aplikasi pelacak aktivitas lari dan kebugaran dengan penyimpanan data lokal.",
+    gear: ["Flutter", "Dart", "Local Storage"],
     buffs: [
-      "Sistem XP, Streak Combo, dan Daily Boss Challenge",
-      "Penyimpanan lokal ultra-cepat dengan Hive DB",
-      "Custom retro SFX & haptic feedback",
+      "Pelacakan aktivitas lari dan sesi kebugaran",
+      "Penyimpanan riwayat latihan di perangkat lokal",
+      "Dibangun native-smooth dengan Flutter & Dart",
     ],
-    repoUrl: "https://github.com/nalaa-dev/habit-quest-rpg",
-    apkDownloadUrl: "https://github.com/nalaa-dev/habit-quest-rpg/releases",
+    repoUrl: `${GITHUB_BASE}/FitTrace`,
+    apkDownloadUrl:
+      "https://drive.google.com/drive/folders/11dqzxn6FTopRbjvbe419ccVM4vE0yKqW?usp=sharing",
     screens: [
       {
-        title: "HERO STATUS",
+        title: "RUN TRACKER",
+        imageUrl: "/images/projects/fittrace.png",
         description:
-          "Profil karakter dengan bar HP, XP, streak aktif, dan badge pencapaian.",
+          "Pantau sesi lari dan progres aktivitas kebugaran harian.",
       },
       {
-        title: "DAILY QUESTS",
+        title: "ACTIVITY LOG",
         description:
-          "Daftar kebiasaan harian dengan reward XP dan efek suara 8-bit saat selesai.",
+          "Catatan riwayat olahraga tersimpan rapi di Local Storage.",
       },
       {
-        title: "GEAR INVENTORY",
+        title: "FITNESS STATS",
         description:
-          "Koleksi item pixel yang terbuka dari konsistensi menyelesaikan target.",
+          "Ringkasan konsistensi latihan mingguan untuk menjaga target kebugaran.",
       },
     ],
   },
   {
-    id: "apk-field-survey",
-    title: "GEO SURVEY PRO",
+    id: "apk-bitelog",
+    title: "BiteLog",
     type: "mobile",
     tag: "APK-PAK",
-    year: "2024",
-    role: "Mobile & Sync Engineer",
+    year: "2026",
+    role: "Mobile & AI Developer",
+    status: "source-only",
     shortDesc:
-      "Aplikasi survei lapangan dengan GPS tagging, peta offline, dan sinkronisasi antrean saat sinyal pulih.",
-    gear: ["Flutter", "Dart", "Mapbox", "Supabase", "Isar"],
+      "Aplikasi pelacak kalori offline-first yang terintegrasi dengan Google Gemini 2.5 Flash API.",
+    gear: ["Flutter", "Dart", "Gemini API"],
     buffs: [
-      "Offline map tiles & GPS coordinate pinning",
-      "Queue-based photo & form upload manager",
-      "Export GeoJSON langsung dari perangkat",
+      "Pelacak kalori offline-first di perangkat mobile",
+      "Integrasi Google Gemini 2.5 Flash API untuk analisis nutrisi",
+      "Pencatatan asupan makanan harian yang cepat",
     ],
-    repoUrl: "https://github.com/nalaa-dev/geo-survey-pro",
-    apkDownloadUrl: "https://github.com/nalaa-dev/geo-survey-pro/releases",
+    repoUrl: `${GITHUB_BASE}/BiteLog`,
+    apkDownloadUrl:
+      "https://drive.google.com/drive/folders/1B_sbnQQC6quMEJ-NzvTYoqNF3GZKsNB7?usp=sharing",
     screens: [
       {
-        title: "OFFLINE MAP",
+        title: "DAILY CALORIES",
+        imageUrl: "/images/projects/bitelog.png",
         description:
-          "Penandaan titik lokasi survei lengkap dengan layer peta offline.",
+          "Monitor target kalori harian secara offline-first dengan antarmuka ringkas.",
       },
       {
-        title: "FIELD FORM",
+        title: "GEMINI 2.5 FLASH",
         description:
-          "Formulir dinamis dengan lampiran foto terkompresi dan timestamp GPS.",
+          "Estimasi nutrisi & kalori makanan otomatis menggunakan Google Gemini 2.5 Flash API.",
       },
       {
-        title: "SYNC QUEUE",
+        title: "MEAL LOGBOOK",
         description:
-          "Antrean unggahan otomatis saat perangkat kembali terhubung ke internet.",
+          "Riwayat asupan makanan harian tersimpan lokal untuk evaluasi nutrisi.",
       },
     ],
   },

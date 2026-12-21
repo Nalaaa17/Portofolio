@@ -22,39 +22,40 @@ const FILTER_TABS: { id: FilterCategory; label: string }[] = [
 
 const AUTO_SLIDE_MS = 4500;
 
-function CartridgePixelIcon({ type }: { type: ProjectItem["type"] }) {
-  if (type === "web") {
+function CartridgePreview({
+  project,
+  previewSrc,
+}: {
+  project: ProjectItem;
+  previewSrc?: string;
+}) {
+  const [hasError, setHasError] = useState(false);
+  const isWeb = project.type === "web";
+
+  if (!previewSrc || hasError) {
     return (
-      <svg
-        viewBox="0 0 16 16"
-        className="h-12 w-12 shrink-0 crisp-edges"
-        aria-hidden="true"
-      >
-        <rect x="2" y="2" width="12" height="9" fill="#3B1E66" />
-        <rect x="3" y="3" width="10" height="7" fill="#0B0614" />
-        <rect x="4" y="4" width="5" height="1" fill="#00F5D4" />
-        <rect x="4" y="6" width="8" height="1" fill="#B77BFF" />
-        <rect x="4" y="8" width="4" height="1" fill="#F3E8FF" />
-        <rect x="6" y="11" width="4" height="2" fill="#3B1E66" />
-        <rect x="4" y="13" width="8" height="2" fill="#B77BFF" />
-      </svg>
+      <div className="flex h-full w-full flex-col items-center justify-center gap-1 p-3 text-center">
+        <span className="font-pixel text-[8px] text-lavender">NO SIGNAL</span>
+        <span className="font-pixel text-[7px] text-lilac/55">
+          PREVIEW UNAVAILABLE
+        </span>
+      </div>
     );
   }
 
   return (
-    <svg
-      viewBox="0 0 16 16"
-      className="h-12 w-12 shrink-0 crisp-edges"
-      aria-hidden="true"
-    >
-      <rect x="4" y="1" width="8" height="14" fill="#3B1E66" />
-      <rect x="5" y="2" width="6" height="6" fill="#0B0614" />
-      <rect x="6" y="3" width="4" height="2" fill="#FF4D8D" />
-      <rect x="6" y="6" width="3" height="1" fill="#00F5D4" />
-      <rect x="5" y="10" width="2" height="2" fill="#B77BFF" />
-      <rect x="9" y="10" width="2" height="1" fill="#FF4D8D" />
-      <rect x="9" y="12" width="2" height="1" fill="#00F5D4" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={previewSrc}
+      alt={`${project.title} preview`}
+      style={{ imageRendering: "auto" }}
+      onError={() => setHasError(true)}
+      className={
+        isWeb
+          ? "h-full w-full object-cover object-top"
+          : "h-full w-full object-contain"
+      }
+    />
   );
 }
 
@@ -286,8 +287,8 @@ export function ProjectGrid({
                       }
                       className={`relative flex-col justify-between p-4 text-left cursor-pointer ${
                         isActive
-                          ? "flex w-full max-w-[360px] shrink-0 bg-surface border-2 border-cyan-arcade shadow-[0_0_24px_rgba(0,245,212,0.38)] z-10"
-                          : "hidden md:flex md:w-[270px] lg:w-[300px] shrink-0 pixel-box hover:opacity-75"
+                          ? "flex w-full max-w-[460px] shrink-0 bg-surface border-2 border-cyan-arcade shadow-[0_0_24px_rgba(0,245,212,0.38)] z-10"
+                          : "hidden md:flex md:w-[240px] lg:w-[270px] shrink-0 pixel-box hover:opacity-75"
                       }`}
                     >
                       {/* Pixel Corner Brackets on Active Card */}
@@ -327,13 +328,28 @@ export function ProjectGrid({
                         <div className="cartridge-grip h-4 w-6 opacity-80" />
                       </div>
 
-                      {/* Sticker Label */}
-                      <div className="flex w-full flex-1 flex-col border-2 border-pixel-border bg-void p-4">
-                        <div className="mb-3 flex items-start justify-between gap-3">
-                          <CartridgePixelIcon type={project.type} />
-                          <span className="border border-pixel-border bg-surface-light px-2 py-1 font-pixel text-[8px] text-lavender">
-                            {project.year}
-                          </span>
+                      {/* Sticker Label with Live Screenshot Preview */}
+                      <div className="flex w-full flex-1 flex-col border-2 border-pixel-border bg-void p-3.5 sm:p-4">
+                        <div className="relative mb-3 aspect-video w-full overflow-hidden rounded-sm border border-[#B77BFF]/30 bg-[#0B0614]">
+                          <CartridgePreview
+                            project={project}
+                            previewSrc={
+                              project.previewImage ??
+                              project.screens?.[0]?.imageUrl
+                            }
+                          />
+
+                          {/* Year & Archived Badges on Top-Right */}
+                          <div className="absolute top-2 right-2 flex items-center gap-1.5">
+                            {project.status === "archived" && (
+                              <span className="border border-magenta-retro/70 bg-void/85 px-1.5 py-0.5 font-pixel text-[7px] text-magenta-retro backdrop-blur-xs">
+                                ARCHIVED
+                              </span>
+                            )}
+                            <span className="border border-pixel-border bg-void/85 px-2 py-0.5 font-pixel text-[8px] text-lavender backdrop-blur-xs">
+                              {project.year}
+                            </span>
+                          </div>
                         </div>
 
                         <h3 className="font-pixel text-xs sm:text-sm leading-relaxed text-lilac">
