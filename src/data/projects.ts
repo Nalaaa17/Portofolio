@@ -14,6 +14,7 @@ export const PROJECTS: ProjectItem[] = [
     status: "On Progres",
     shortDesc:
       "Website resmi profil usaha dan katalog layanan Konveksi Rising Sun untuk pemesanan konveksi.",
+    previewImage: "/images/projects/risingsun.png",
     gear: ["Next.js", "TypeScript", "Tailwind CSS"],
     buffs: [
       "Halaman katalog produk & layanan konveksi",
