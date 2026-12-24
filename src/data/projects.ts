@@ -5,6 +5,25 @@ const GITHUB_BASE = "https://github.com/Nalaaa17";
 export const PROJECTS: ProjectItem[] = [
   // WEB QUESTS (5 items)
   {
+    id: "web-rising-sun",
+    title: "Konveksi Rising Sun",
+    type: "web",
+    tag: "WEB-ROM",
+    year: "2026",
+    role: "Full-Stack Web Developer",
+    status: "On Progres",
+    shortDesc:
+      "Website resmi profil usaha dan katalog layanan Konveksi Rising Sun untuk pemesanan konveksi.",
+    gear: ["Next.js", "TypeScript", "Tailwind CSS"],
+    buffs: [
+      "Halaman katalog produk & layanan konveksi",
+      "Desain responsif untuk desktop dan mobile",
+      "Akses cepat informasi kontak dan pemesanan",
+    ],
+    liveUrl: "https://www.konveksirisingsun.my.id",
+    repoUrl: `${GITHUB_BASE}/risingsunweb`,
+  },
+  {
     id: "web-drafter",
     title: "Drafter",
     type: "web",
