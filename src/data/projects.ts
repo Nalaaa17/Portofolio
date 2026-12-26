@@ -41,6 +41,7 @@ export const PROJECTS: ProjectItem[] = [
       "OBS Studio browser source overlay ready",
       "Responsive broadcast layout untuk turnamen MOBA",
     ],
+    liveUrl: "https://drafter-lake.vercel.app/",
     repoUrl: `${GITHUB_BASE}/Drafter`,
   },
   {
