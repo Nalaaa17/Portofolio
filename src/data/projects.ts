@@ -3,7 +3,27 @@ import { ProjectItem } from "@/types/project";
 const GITHUB_BASE = "https://github.com/Nalaaa17";
 
 export const PROJECTS: ProjectItem[] = [
-  // WEB QUESTS (5 items)
+  // WEB QUESTS (6 items)
+  {
+    id: "web-bati",
+    title: "Bati",
+    type: "web",
+    tag: "WEB-ROM",
+    year: "2026",
+    role: "Full-Stack Web Developer",
+    status: "On Progres",
+    shortDesc:
+      "Aplikasi kasir (Point of Sale) berbasis web gratis untuk UMKM Indonesia—rapi, cepat, dan berjalan penuh di perangkat sendiri (Rp 0 selamanya).",
+    previewImage: "/images/projects/bati.png",
+    gear: ["Web App", "PWA", "Local Storage"],
+    buffs: [
+      "Langsung pakai di browser & installable sebagai PWA (tetap jalan saat offline)",
+      "Tunai & QRIS, stok per kategori (FnB, Jasa, Barang), promo, member, struk WhatsApp, rekap shift & export Excel (.xlsx)",
+      "Privasi penuh: seluruh data transaksi tersimpan lokal di perangkat pengguna",
+    ],
+    liveUrl: "https://bati-dusky.vercel.app/",
+    repoUrl: `${GITHUB_BASE}/bati`,
+  },
   {
     id: "web-rising-sun",
     title: "Konveksi Rising Sun",
